@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import clsx from 'clsx'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 
 import LandingPage from '../components/LandingPage'
 import Login from '../components/Login'
@@ -42,7 +43,8 @@ export default function AppRoutes() {
     }
 
     return (
-        <Routes>
+        <>
+            <Routes>
             {!isProduction && (
                 <Route path="/" element={<LandingPage onEnter={() => navigate('/admin')} />} />
             )}
@@ -80,5 +82,7 @@ export default function AppRoutes() {
             } />
             <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        <SpeedInsights />
+        </>
     )
 }
